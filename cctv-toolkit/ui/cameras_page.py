@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from PyQt6.QtCore import QThread, pyqtSignal
+from PyQt6.QtGui import QColor
 from PyQt6.QtWidgets import (
     QAbstractItemView, QHBoxLayout, QHeaderView, QInputDialog, QLabel,
     QMessageBox, QPushButton, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
@@ -139,7 +140,7 @@ class CamerasPage(QWidget):
             for col, value in enumerate(values):
                 item = QTableWidgetItem(value)
                 if col == 6:
-                    item.setForeground(theme.SUCCESS if cam.enabled else theme.MUTED)
+                    item.setForeground(QColor(theme.SUCCESS if cam.enabled else theme.MUTED))
                 self.table.setItem(row, col, item)
         self._update_buttons()
 

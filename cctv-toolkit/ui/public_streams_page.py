@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from PyQt6.QtCore import QThread, pyqtSignal
+from PyQt6.QtGui import QColor
 from PyQt6.QtWidgets import (
     QAbstractItemView, QComboBox, QHBoxLayout, QHeaderView, QLabel,
     QPushButton, QTableWidget, QTableWidgetItem, QVBoxLayout, QWidget,
@@ -107,7 +108,7 @@ class PublicStreamsPage(QWidget):
             for c, value in enumerate(values):
                 item = QTableWidgetItem(str(value))
                 if c == 3:
-                    item.setForeground(theme.WARNING)
+                    item.setForeground(QColor(theme.WARNING))
                 self.table.setItem(r, c, item)
         self.status.setText(f"{len(rows)} stream(s) shown.")
 
@@ -146,12 +147,12 @@ class PublicStreamsPage(QWidget):
         fps_item = self.table.item(row, 5)
         if result.ok:
             status_item.setText("LIVE")
-            status_item.setForeground(theme.SUCCESS)
+            status_item.setForeground(QColor(theme.SUCCESS))
             res_item.setText(result.resolution or "—")
             fps_item.setText(result.fps or "—")
         else:
             status_item.setText("DEAD")
-            status_item.setForeground(theme.DANGER)
+            status_item.setForeground(QColor(theme.DANGER))
             res_item.setText("—")
             fps_item.setText("—")
             status_item.setToolTip(result.message)
